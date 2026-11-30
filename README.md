@@ -2,6 +2,8 @@
 
 Building **zero-bloat Rust infrastructure for local AI agents** — sub-megabyte, zero-Node.js / zero-Tokio MCP servers, authenticated browser & CDP bridges, air-gapped KB firewalls, verifiable RAG/citation pipelines, and browser-local privacy tools ([ZeroInk](https://zeroink.tidyuse.com)).
 
+**Engineering Blog (EN / 中文):** [wasabihu.github.io/blog](https://wasabihu.github.io/blog/) · [RSS](https://wasabihu.github.io/blog/rss.xml) · [`llms.txt`](https://wasabihu.github.io/blog/llms.txt) · [X @wasabi1029](https://x.com/wasabi1029)
+
 ### Composable Evidence Loop
 
 ```text
