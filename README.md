@@ -8,7 +8,7 @@ Building **zero-bloat Rust infrastructure for local AI agents** — sub-megabyte
 
 ```text
 sessfork (Rust CDP MCP) ──► XERJ + kbwall ──► claimcite
-│                           │                 └─ Zero-dep span & citation verification
+│                           │                 └─ Zero-dep citation, xerj:// & corpus:// verifier + proof bundles
 │                           └─ Air-gapped Rust MCP · sub-5ms hybrid search · xerj:// URIs
 └─ Chrome/Edge auth capture + zero-Node.js Moli / Chromium (--cdp-url) MCP runtime
 ```
@@ -26,7 +26,7 @@ sessfork (Rust CDP MCP) ──► XERJ + kbwall ──► claimcite
 | :--- | :--- | :--- |
 | **[sessfork](https://github.com/wasabihu/sessfork)** | **Zero-bloat Rust CDP MCP & Chrome auth session bridge** — forks live Cookies & LocalStorage (incl. Windows Chrome `v20` ABE via Companion Extension) into Moli pipe or any loopback Chromium/CEF (`--cdp-url`), zero window focus theft, zero Node.js. | [v0.2.1](https://github.com/wasabihu/sessfork/releases/tag/v0.2.1) · [Benchmarks](https://github.com/wasabihu/sessfork/blob/main/docs/benchmarks.md) · [Security Audit](https://github.com/wasabihu/sessfork/blob/main/docs/security-report.md) · [中文](https://github.com/wasabihu/sessfork/blob/main/README.zh-CN.md) |
 | **[kbwall](https://github.com/wasabihu/kbwall)** | **Read-only Rust MCP firewall** — air-gapped local KB proxy for [XERJ](https://xerj.org) & ES-compatible engines (~1 MB, zero Tokio/TLS, `unsafe_code = "forbid"`), emitting canonical `xerj://` URIs with hybrid filter pushdown. | [v0.2.0](https://github.com/wasabihu/kbwall/releases/tag/v0.2.0) · [中文](https://github.com/wasabihu/kbwall/blob/main/README.zh-CN.md) |
-| **[claimcite](https://github.com/wasabihu/claimcite)** | **Zero-dep citation & span verifier** — verifies whether claims and quotes match CrossRef, PubMed, arXiv, or local `xerj://` sources (CLI + MCP Server). | [v0.7.0](https://github.com/wasabihu/claimcite/releases/tag/v0.7.0) · [Docs](https://wasabihu.github.io/claimcite/) · [中文](https://github.com/wasabihu/claimcite/blob/main/README.zh-CN.md) |
+| **[claimcite](https://github.com/wasabihu/claimcite)** | **Zero-dep citation & evidence verifier** — checks DOIs, PMIDs, arXiv, BibTeX/LaTeX, web quotes, local `xerj://` & offline `corpus://` manifests, with SARIF, `PostToolUse` hooks & tamper-evident proof bundles (CLI + MCP Server). | [v0.9.0](https://github.com/wasabihu/claimcite/releases/tag/v0.9.0) · [Live Playground](https://wasabihu.github.io/claimcite/) · [中文](https://github.com/wasabihu/claimcite/blob/main/README.zh-CN.md) |
 | **[vericorpus](https://github.com/wasabihu/vericorpus)** | **Audit-grade RAG corpora & benchmarks** — SEC/HKEX financial, statutory & clinical tables, PDF table reconstructor, and CJK query adapter (zero-dep stdlib core, Apache-2.0). | [v0.1.0](https://github.com/wasabihu/vericorpus/releases/tag/v0.1.0) · [Form D](https://github.com/wasabihu/vericorpus/tree/main/examples/formd-sample-30d) · [Docs](https://github.com/wasabihu/vericorpus/blob/main/docs/ENGINEERING_PHILOSOPHY.md) |
 | **[cairnkit](https://github.com/wasabihu/cairnkit)** | **Host-owned Python agent runtime** — the host owns identity and permissions; every write becomes a draft a human approves. | [Repo](https://github.com/wasabihu/cairnkit) |
 | **[AKReport](https://github.com/wasabihu/AKReport)** | **A-share & HKEX report downloader** — batch downloads financial report PDFs locally for investment research & knowledge-base workflows. | [Repo](https://github.com/wasabihu/AKReport) |
@@ -37,6 +37,7 @@ sessfork (Rust CDP MCP) ──► XERJ + kbwall ──► claimcite
 | :--- | :--- | :--- |
 | **[ZeroInk](https://zeroink.tidyuse.com)** | **Zero-upload PDF & DOCX redactor** — browser-local WebGPU/WASM 27-label PII detection, red-stamp/signature masking, 300 DPI pixel destruction, and hidden Word metadata scrubbing. | [Launch](https://zeroink.tidyuse.com) |
 | **[TidyUse](https://tidyuse.com)** | **Local-first browser utilities** — fast, ad-free client-side tools that keep user files on-device. | [Visit](https://tidyuse.com) |
+| **[claimcite Playground](https://wasabihu.github.io/claimcite/)** | **Zero-backend browser citation checker** — paste any AI draft to verify DOIs, PMIDs, and arXiv IDs directly against Crossref, OpenAlex, and PubMed via CORS (nothing uploaded). | [Try Live](https://wasabihu.github.io/claimcite/) |
 
 ### Verified Open Corpora & Signed Packs
 
