@@ -2,7 +2,7 @@
 
 Building **zero-bloat Rust infrastructure for local AI agents** — sub-megabyte, zero-Node.js / zero-Tokio MCP servers, authenticated browser & CDP bridges, air-gapped KB firewalls, verifiable RAG/citation pipelines, and browser-local privacy tools ([ZeroInk](https://zeroink.tidyuse.com)).
 
-**Engineering Blog (EN / 中文):** [wasabihu.github.io/blog](https://wasabihu.github.io/blog/) · [RSS](https://wasabihu.github.io/blog/rss.xml) · [`llms.txt`](https://wasabihu.github.io/blog/llms.txt) · [X @wasabi1029](https://x.com/wasabi1029)
+**Engineering Blog (EN / 中文):** [wasabihu.github.io/blog](https://wasabihu.github.io/blog/) · **Commercial Hub:** [Work With Me](https://wasabihu.github.io/blog/work/) · **48h Security Audit:** [Pre-Launch Check](https://wasabihu.github.io/blog/audit/) · [RSS](https://wasabihu.github.io/blog/rss.xml) · [`llms.txt`](https://wasabihu.github.io/blog/llms.txt) · [X @wasabi1029](https://x.com/wasabi1029)
 
 ### Composable Evidence Loop
 
@@ -13,10 +13,10 @@ sessfork (Rust CDP MCP) ──► XERJ + kbwall ──► claimcite
 └─ Chrome/Edge auth capture + zero-Node.js Moli / Chromium (--cdp-url) MCP runtime
 ```
 
-> **Verified `sessfork-mcp` Numbers** *(~816 KiB single Rust binary, zero Node.js, reproducible locally)*:
+> **Verified `sessfork-mcp` Numbers** *(~929 KiB single Rust binary in `v0.3.2`, zero Node.js, reproducible locally)*:
 > - **`-90.7%` RAM (`226.3 MiB` vs `2,439.5 MiB`) & `2.76×` faster** on 12× Heavy-DOM (`1,775` nodes/tab) — independently reproduced by the [`lexmount/moli` team](https://github.com/lexmount/moli/discussions/3465#discussioncomment-19846839) (Apple M4 24 GB, 5-run medians); scales to **48× Heavy-DOM (`85.2K` DOM nodes) in `625.8 MB` vs `8,752.2 MB` (`13.99×` smaller / `-92.8%`)**.
 > - **Single-Host Parallel Swarm Ceiling (~80% of 24 GB RAM, `0` leaks, `+0.0 MB` swap):** **`160` parallel dedicated `moli` + Rust agents** (`320` live procs, `480/480` tasks in `9.69 s` / `14.94 GB`, peak `53.7 tasks/s`) and **`56` parallel pooled `chrome` + Rust `--cdp-url` agents** (`168/168` tasks in `3.85 s` / `15.35 GB`, `43.6 tasks/s`) — vs `~22–23` agents for default Chrome + Node MCP (`10.63 GB` already at 16 agents).
-> - **`500/500` hot-reload soak** (`0.82 ms` p50, Rust wrapper pinned flat at `2.9 MB`), **`0` surviving orphans on `SIGKILL` / Win32 Job Object**, and **`14/14` live adversarial security probes** ([Benchmarks](https://github.com/wasabihu/sessfork/blob/main/docs/benchmarks.md) · [Security Audit](https://github.com/wasabihu/sessfork/blob/main/docs/security-report.md)).
+> - **`500/500` hot-reload soak** (`0.82 ms` p50, Rust wrapper pinned flat at `2.9 MB`), **`0` surviving orphans on `SIGKILL` / Win32 Job Object**, and **`20/20` live adversarial security checks (`75+` vectors)** ([Benchmarks](https://github.com/wasabihu/sessfork/blob/main/docs/benchmarks.md) · [Security Audit](https://github.com/wasabihu/sessfork/blob/main/docs/security-report.md)).
 
 **Powered by clean-room Hugging Face models:** [xerj-bilingual-fin-law-384](https://huggingface.co/wasabihu/xerj-bilingual-fin-law-384) (`384d`, `MIT`) · [VeriCorpus-Reranker-0.6B](https://huggingface.co/wasabihu/VeriCorpus-Reranker-0.6B) (`Apache-2.0`)
 
@@ -24,7 +24,7 @@ sessfork (Rust CDP MCP) ──► XERJ + kbwall ──► claimcite
 
 | Project | What it solves | Links |
 | :--- | :--- | :--- |
-| **[sessfork](https://github.com/wasabihu/sessfork)** | **Zero-bloat Rust CDP MCP & Chrome auth session bridge** — forks live Cookies & LocalStorage (incl. Windows Chrome `v20` ABE via Companion Extension) into Moli pipe or any loopback Chromium/CEF (`--cdp-url`), zero window focus theft, zero Node.js. | [v0.2.1](https://github.com/wasabihu/sessfork/releases/tag/v0.2.1) · [Benchmarks](https://github.com/wasabihu/sessfork/blob/main/docs/benchmarks.md) · [Security Audit](https://github.com/wasabihu/sessfork/blob/main/docs/security-report.md) · [中文](https://github.com/wasabihu/sessfork/blob/main/README.zh-CN.md) |
+| **[sessfork](https://github.com/wasabihu/sessfork)** | **Zero-bloat Rust CDP MCP & Chrome auth session bridge** — forks live Cookies & LocalStorage (incl. Windows Chrome `v20` ABE via Companion Extension) into Moli pipe or any loopback Chromium/CEF (`--cdp-url`), zero window focus theft, zero Node.js. | [v0.3.2](https://github.com/wasabihu/sessfork/releases/tag/v0.3.2) · [Benchmarks](https://github.com/wasabihu/sessfork/blob/main/docs/benchmarks.md) · [Security Audit](https://github.com/wasabihu/sessfork/blob/main/docs/security-report.md) · [中文](https://github.com/wasabihu/sessfork/blob/main/README.zh-CN.md) |
 | **[kbwall](https://github.com/wasabihu/kbwall)** | **Read-only Rust MCP firewall** — air-gapped local KB proxy for [XERJ](https://xerj.org) & ES-compatible engines (~1 MB, zero Tokio/TLS, `unsafe_code = "forbid"`), emitting canonical `xerj://` URIs with hybrid filter pushdown. | [v0.2.0](https://github.com/wasabihu/kbwall/releases/tag/v0.2.0) · [中文](https://github.com/wasabihu/kbwall/blob/main/README.zh-CN.md) |
 | **[claimcite](https://github.com/wasabihu/claimcite)** | **Zero-dep citation & evidence verifier** — checks DOIs, PMIDs, arXiv, BibTeX/LaTeX, web quotes, local `xerj://` & offline `corpus://` manifests, with SARIF, `PostToolUse` hooks & tamper-evident proof bundles (CLI + MCP Server). | [v0.9.0](https://github.com/wasabihu/claimcite/releases/tag/v0.9.0) · [Live Playground](https://wasabihu.github.io/claimcite/) · [中文](https://github.com/wasabihu/claimcite/blob/main/README.zh-CN.md) |
 | **[vericorpus](https://github.com/wasabihu/vericorpus)** | **Audit-grade RAG corpora & benchmarks** — SEC/HKEX financial, statutory & clinical tables, PDF table reconstructor, and CJK query adapter (zero-dep stdlib core, Apache-2.0). | [v0.1.0](https://github.com/wasabihu/vericorpus/releases/tag/v0.1.0) · [Form D](https://github.com/wasabihu/vericorpus/tree/main/examples/formd-sample-30d) · [Docs](https://github.com/wasabihu/vericorpus/blob/main/docs/ENGINEERING_PHILOSOPHY.md) |
@@ -68,6 +68,7 @@ Building an AI browser, local agent sandbox, or MCP runtime and want to eliminat
 
 | Scope | Deliverable | Typical Cadence |
 | :--- | :--- | :---: |
+| **[48h Pre-Launch AI & SaaS Security Audit](https://wasabihu.github.io/blog/audit/)** | Fixed-scope auth, multi-tenant IDOR/RLS, webhook & MCP/Agent boundary check (`$799` Launch Pre-Check / `$1,199` Deep Audit with merge-ready fix diffs) + 1 free re-check | **48 hours** |
 | **Rust MCP Slim-Down Sprint** | Replace a heavy Node.js / Python MCP wrapper with a `<1 MB` pure-Rust binary (cross-platform macOS/Linux/Windows CI + reproducible before/after benchmarks) | 1 week |
 | **Browser / Sandbox CDP & Auth Integration** | Attach native Rust MCP over OS pipes, Win32 Job Objects, or loopback `--cdp-url` to Chromium / CEF / stealth engines with isolated contexts, zero-secret-echo tool surfaces, and an adversarial verification harness | 1–2 weeks |
 | **Async Architecture & PR Retainer** | Ongoing Rust systems engineering, security boundary hardening, memory-soak & performance regression tracking, and direct PR delivery | Monthly |
